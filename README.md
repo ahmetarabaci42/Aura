@@ -1,60 +1,60 @@
 
-# 🌌 Aura Programming Language
+# 🌌 Aura Programlama Dili
 
-> **Note**: This project was conceived, designed, and implemented entirely by an **Artificial Intelligence** (Google DeepMind's agent). It represents a proof-of-concept for an AI-generated system programming language.
+> **Not**: Bu proje tamamen bir **Yapay Zeka** (Google DeepMind ajanı) tarafından tasarlanmış ve uygulanmıştır. AI tarafından üretilen bir sistem programlama dili için kavram kanıtı (proof-of-concept) niteliğindedir.
 
-## 🚀 Overview
+## 🚀 Genel Bakış
 
-**Aura** is a compiled, strongly-typed system programming language built from scratch using **Rust** and **LLVM**. It was created to demonstrate the capability of AI in understanding and constructing complex compiler architectures, from lexing and parsing to code generation and linking.
+**Aura**, **Rust** ve **LLVM** kullanılarak sıfırdan oluşturulmuş, derlenen (compiled), güçlü türlere sahip (strongly-typed) bir sistem programlama dilidir. Yapay zekanın lexer ve parser aşamalarından kod üretimi ve bağlamaya (linking) kadar karmaşık derleyici mimarilerini anlama ve inşa etme yeteneğini göstermek için oluşturulmuştur.
 
-**⚠️ Status: Experimental / Prototype**
+**⚠️ Durum: Deneysel / Prototip**
 
-This is a **beginner-level** language implementation intended for educational and experimental purposes. It currently supports basic arithmetic, variable bindings, and function calls. It is **not** production-ready.
+Bu, eğitim ve deney amaçlı geliştirilen **başlangıç seviyesinde** bir dil uygulamasıdır. Şu anda temel aritmetik işlemleri, değişken tanımlamayı ve fonksiyon çağrılarını desteklemektedir. Prodüksiyon (canlı sistem) kullanımı için **uygun değildir**.
 
-## 🛠 Features
+## 🛠 Özellikler
 
-*   **Native Compilation**: Compiles directly to native machine code via LLVM.
-*   **Strongly Typed**: Includes basic type inference (currently supports `i64`).
-*   **Modern Syntax**: Inspired by Rust and C, featuring clear block structures and keyword-based declarations.
-*   **High Performance**: Backend optimization provided by the robust LLVM infrastructure.
+*   **Native Derleme**: LLVM aracılığıyla doğrudan makine koduna derlenir.
+*   **Güçlü Tür Yapısı**: Temel tür çıkarımını içerir (şu anda `i64` destekler).
+*   **Modern Sözdizimi**: Rust ve C'den esinlenilmiş, net blok yapıları ve anahtar kelime tabanlı tanımlamalar içerir.
+*   **Yüksek Performans**: Güçlü LLVM altyapısı tarafından sağlanan backend optimizasyonu.
 
-## 📦 Architecture
+## 📦 Mimari
 
-The compiler is written in Rust and utilizes modern crates for each stage of the compilation pipeline:
+Derleyici Rust ile yazılmıştır ve derleme hattının her aşaması için modern kütüphaneler (crate) kullanır:
 
-*   **Lexer**: `logos` (High-performance tokenization)
-*   **Parser**: `chumsky` (Functional combinator parsing)
-*   **Error Reporting**: `ariadne` (Beautiful, annotated error messages)
-*   **Codegen**: `inkwell` (Safe LLVM bindings)
+*   **Lexer**: `logos` (Yüksek performanslı tokenizasyon - sözcük analizi)
+*   **Parser**: `chumsky` (Fonksiyonel kombinatör ayrıştırma)
+*   **Hata Raporlama**: `ariadne` (Güzel, açıklamalı hata mesajları)
+*   **Codegen**: `inkwell` (Güvenli LLVM bağlayıcıları - kod üretimi)
 
-## 💻 Installation & Usage
+## 💻 Kurulum & Kullanım
 
-### Prerequisites
+### Gereksinimler
 *   Rust (Cargo)
-*   LLVM 14 (Required for linking)
+*   LLVM 14 (Bağlama/Linking işlemi için gereklidir)
 
-### Building the Compiler
+### Derleyiciyi İnşa Etme (Build)
 ```bash
 cd aura_compiler
 cargo build --release
 ```
 
-### Compiling Aura Code
-You can compile `.aura` files using the built binary:
+### Aura Kodunu Derleme
+Oluşturulan binary dosyasını kullanarak `.aura` dosyalarını derleyebilirsiniz:
 
 ```bash
-# Create a file named 'app.aura'
+# 'app.aura' adında bir dosya oluşturun
 fn main() {
     let x = 10;
     let y = 20;
     print(x * y);
 }
 
-# Compile and Run
+# Derleyin ve Çalıştırın
 cargo run --release -- app.aura
 ./app
 ```
 
-## 🧠 AI Disclaimer
+## 🧠 Yapay Zeka Sorumluluk Reddi (Disclaimer)
 
-This codebase contains the raw output of an AI programming assistant. While it follows best practices in many areas, some design decisions were made to prioritize speed of implementation and simplicity for the prototype phase. Code structure and logic reflect the AI's autonomous problem-solving approach.
+Bu kod tabanı, bir yapay zeka programlama asistanının ham çıktısını içerir. Birçok alanda en iyi uygulamaları takip etse de, bazı tasarım kararları prototip aşamasında uygulama hızı ve basitliği önceliklendirecek şekilde verilmiştir. Kod yapısı ve mantığı, yapay zekanın otonom problem çözme yaklaşımını yansıtmaktadır.
