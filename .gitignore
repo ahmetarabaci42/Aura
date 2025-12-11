@@ -1,0 +1,21 @@
+
+# Generated artifacts
+target/
+**/*.o
+**/*.a
+**/*.so
+**/*.dylib
+**/*.dll
+
+# Executables
+aura_compiler/deneme
+aura_compiler/test
+playground/app
+test
+deneme
+app
+
+# IDEs
+.vscode/
+.idea/
+*.swp
